@@ -183,7 +183,7 @@ const TORNEO_G = [
  {data:"2026-12-06",ora:"14:15",casa:"BSL San Lazzaro",osp:"LIB",pal:"Palestra Marco Polo, Firenze",gio:"BBF Christmas Cup · girone (tempini 0-6)",pc:6,po:18},
  {data:"2026-12-07",ora:"11:15",casa:"Pino Basket Firenze",osp:"LIB",pal:"Palestra King, Firenze",gio:"BBF Christmas Cup · quarti 1°-8° (tempini 3-3, canestri 31-32)",pc:13,po:15},
  {data:"2026-12-07",ora:"16:30",casa:"LIB",osp:"Union Basket Prato",pal:"Palestra King, Firenze",gio:"BBF Christmas Cup · semifinale 1°-4° (tempini 3-3, persa di 4 sui canestri)",pc:13,po:15},
- {data:"2026-12-08",ora:"10:00",casa:"LIB",osp:"Scuola Basket Arezzo",pal:"Palestra King, Firenze",gio:"BBF Christmas Cup · finale 3°-4° posto"}
+ {data:"2026-12-08",ora:"10:00",casa:"LIB",osp:"Scuola Basket Arezzo",pal:"Palestra King, Firenze",gio:"BBF Christmas Cup · finale 3°-4° posto (tempini 3-3, persa sui canestri)",pc:13,po:15}
 ];
 
 const TORNEI_PROGRAMMA = [
@@ -193,7 +193,7 @@ const TORNEI_PROGRAMMA = [
    gironi:[["Babbo Natale 🎅","Lucca Sky Walkers · Union Basket · Terranuova Basket","Terranuova–Lucca SW 18-6 · Union–Terranuova 14-10 · Lucca SW–Union 6-18 → 1ª Union"],["Albero 🎄","US Livorno · Baloncesto Firenze Viola · Pall. Nuoro Sirbones","US Livorno–BBF Viola 14-10 · Nuoro–US Livorno 6-18 · BBF Viola–Nuoro 18-6 → 1ª US Livorno, 2ª BBF Viola"],["Fiocco ❄","Etruria Bk Project · ABC Castelfiorentino · UISP XVIII Roma","Etruria–ABC 16-8 · Roma–Etruria 9-15 · ABC–Roma 11-13 → 1ª Etruria Bk Project, 2ª Roma"],["Pupazzo ⛄","Pontedera Bk JB · Basket Reggello · Scuola Basket Arezzo","Reggello–SBA 8-16 · Pontedera–Reggello 14-10 · SBA–Pontedera 18-6 → 1ª Scuola Basket Arezzo"],["Renna 🦌","Don Bosco Livorno · Pino Basket Firenze · Virtus Basket Binasco","Don Bosco–Pino 12-12 (vince Pino col progressivo 35-33) · Pino–Binasco 14-10 · Binasco–Don Bosco 10-14 → 1ª Pino, 2ª Don Bosco"],["Regalo 🎁","Basket Calcinaia · Montesport · Collegno Basket","Calcinaia–Montesport 14-10 · Collegno–Calcinaia 13-11 · Montesport–Collegno 8-16 → 1ª Collegno"],["Cometa 🌟","Libertas Livorno · Baloncesto Firenze Bianca · BSL San Lazzaro","Libertas–BBF Bianca 18-6 · BBF Bianca–BSL 10-14 · BSL–Libertas 6-18 → 1ª Libertas"],["Biscotto 🍪","BCL Lucca · Laurenziana Bk Firenze · Mugello 88","BCL Lucca–Mugello 18-6 · Mugello–Laurenziana 6-18 · Laurenziana–BCL Lucca 14-10 → 1ª Laurenziana"]],
    girone:[["09:00","Libertas Livorno – Baloncesto Firenze Bianca · 18-6 (tempini 6-0)",true],["11:30","Baloncesto Firenze Bianca – BSL San Lazzaro · 10-14",false],["14:15","BSL San Lazzaro – Libertas Livorno · 6-18 (tempini 0-6)",true]],
    quarti:[["8:45","Union Basket Prato","Etruria Bk Project 16-8",false],["10:00","Collegno Basket","Laurenziana Bk Firenze",false],["11:15","Pino Basket Firenze","Libertas Livorno 13-15 (tempini 3-3, canestri 31-32)",true],["12:30","US Livorno Basket Amaranto","Scuola Basket Arezzo",false]],
-   semi:[["16:30","Libertas Livorno – Union Basket Prato 13-15 (tempini 3-3, persa di 4 sui canestri)",true],["19:00","Vincente Collegno–Laurenziana – Scuola Basket Arezzo",false]],
+   semi:[["16:30","Libertas Livorno – Union Basket Prato 13-15 (tempini 3-3, persa di 4 sui canestri)",true],["19:00","Laurenziana Bk Firenze – Scuola Basket Arezzo",false]],
    percorso:[["1ª","Palestra King","1°-8° posto"],["2ª","Palestra Buontalenti","9°-16° posto"],["3ª","Palestra Marco Polo","17°-24° posto"]],
    finali:[["1°-2°","12:00","King"],["3°-4°","10:00","King"],["5°-6°","9:00","King"],["7°-8°","11:00","Buontalenti"],["9°-10°","9:45","Buontalenti"],["11°-12°","8:30","Buontalenti"],["13°-14°","11:00","Marco Polo"],["15°-16°","9:45","Marco Polo"],["17°-18°","8:30","Marco Polo"],["19°-20°","11:00","Ambrosoli"],["21°-22°","9:45","Ambrosoli"],["23°-24°","8:30","Ambrosoli"]]
   }},
@@ -269,7 +269,7 @@ function progCard(t){const g=t.prog;return `<div class="card tor"><div class="li
   <div class="tablewrap"><table><tbody>${g.girone.map(r=>`<tr class="${r[2]?"lib":""}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
   <span class="note">Nel minibasket conta il numero di tempini vinti. La classifica del girone decide il percorso di lunedì e martedì.</span>
   <h3>Quarti e semifinali · lunedì 7 dicembre</h3>
-  <span class="note">Libertas prima nel Girone Cometa: quarti 1°-8° alle 11:15 alla Palestra King contro Pino Basket Firenze, primo del Girone Renna 🦌. Quarto vinto di un punto sul progressivo (32-31), semifinale persa di 4 punti sul progressivo dopo la rimonta da 0-3 a 3-3 nei tempini. Martedì 8/12 alle 10:00 alla King finale 3°-4° posto contro Scuola Basket Arezzo.</span>
+  <span class="note">Libertas prima nel Girone Cometa: quarti 1°-8° alle 11:15 alla Palestra King contro Pino Basket Firenze, primo del Girone Renna 🦌. Quarto vinto di un punto sul progressivo (32-31), semifinale persa di 4 punti sul progressivo dopo la rimonta da 0-3 a 3-3 nei tempini. Martedì 8/12 alle 10:00 alla King finale 3°-4° posto contro Scuola Basket Arezzo, persa sul progressivo: Libertas quarta su 24 squadre.</span>
   <h3>Quarti 1°-8° · Palestra King</h3>
   <div class="tablewrap"><table><tbody>${g.quarti.map(r=>`<tr class="${r[3]?"lib":""}"><td>${esc(r[0])}</td><td>${esc(r[1])} – ${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
   <h3>Semifinali 1°-4° · Palestra King</h3>
